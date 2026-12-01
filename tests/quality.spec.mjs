@@ -71,3 +71,12 @@ test("העמוד נטען מהר: התמונות בקבצים נפרדים ול�
   const img = await request.get("/atzmaiot/img/welcome.jpg");
   expect(img.ok(), "תמונת הפתיחה img/welcome.jpg לא נטענת").toBeTruthy();
 });
+
+test("גוגל: כתובת קנונית ומפת אתר קיימות", async ({ page, request }) => {
+  await page.goto("/atzmaiot/");
+  const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+  expect(canonical, "חסרה כתובת קנונית (canonical) לדף הקורס").toBe("https://efrat-cohen.co.il/atzmaiot/");
+  const res = await request.get("/atzmaiot/sitemap.xml");
+  expect(res.status(), "קובץ מפת האתר (sitemap.xml) לא נמצא").toBe(200);
+  expect(await res.text(), "מפת האתר לא מצביעה על דף הקורס").toContain("<loc>https://efrat-cohen.co.il/atzmaiot/</loc>");
+});
