@@ -76,6 +76,8 @@ test("גוגל: כתובת קנונית ומפת אתר קיימות", async ({ 
   await page.goto("/atzmaiot/");
   const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
   expect(canonical, "חסרה כתובת קנונית (canonical) לדף הקורס").toBe("https://efrat-cohen.co.il/atzmaiot/");
+  const verify = await page.locator('meta[name="google-site-verification"]').getAttribute("content");
+  expect(verify && verify.trim().length > 0, "חסרה תגית האימות של Google Search Console").toBe(true);
   const res = await request.get("/atzmaiot/sitemap.xml");
   expect(res.status(), "קובץ מפת האתר (sitemap.xml) לא נמצא").toBe(200);
   expect(await res.text(), "מפת האתר לא מצביעה על דף הקורס").toContain("<loc>https://efrat-cohen.co.il/atzmaiot/</loc>");
