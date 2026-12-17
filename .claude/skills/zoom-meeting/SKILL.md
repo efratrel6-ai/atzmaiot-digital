@@ -23,14 +23,8 @@ Read `settings.auto_recording` in the response. It must be `"cloud"`. If it is n
 3. One line: "ההקלטה מופעלת אוטומטית, וזום מודיע על כך לכולן. כדאי להגיד לחברות."
 Do not ask her questions before opening a live meeting.
 
-## When Efrat opens the Zoom herself
-Efrat's standing instruction: when she opens a Zoom herself she will not record, and **Claude starts the recording**. You cannot see live meetings by yourself, so she must tell you ('תקליט' or 'אני בזום', plus the meeting number or link).
-- Her message counts as authorization: do not ask again. Call `in_meeting_control` with `meetingId` and `method: "recording.start"` (cloud recording; the meeting must be live and she must be the host).
-- Report only what the response says. If it does not confirm the state, say the request was sent and that you could not verify it.
-- If it fails (meeting not started yet, not the host), say so in one line and tell her to start the recording herself: **Record, then Record to the Cloud**.
-- One line to her: Zoom announces the recording to everyone, so she should tell the others.
-- This was not tested on a live meeting when it was written.
-- There is no tool here that turns on automatic recording for her whole Zoom account. She can set it once in Zoom: Settings, Recording, Automatic recording, Record in the cloud.
+## Zooms she opens herself
+Only Zooms created through Claude are recorded automatically. A Zoom that Efrat opens herself is not recorded by default, and Claude does not start recording on it by itself. Start a recording on her own Zoom only if she asks for it in that moment (`in_meeting_control`, `recording.start`, cloud). Do not suggest changing her Zoom account settings.
 
 ## After the meeting
 Find the meeting with `search` (topic or date), then `get_meeting_assets` with its UUID. The transcript is in `meeting_transcript.transcript_items`, or, when that is empty, in `recording.transcripts[0].timeline`. Read all of it. Write a summary and tasks per person from what was said only. Never invent. If nothing was recorded, say so plainly and ask her to tell you what was agreed.
