@@ -63,6 +63,7 @@ This repo is PUBLIC. Never commit secrets, private files or personal details. `R
 | `publish-change` | Every request that changes the site: edit, test, publish, verify live |
 | `keep-design` | Any content change or new section, without design drift |
 | `site-health` | "Something looks broken", a link/payment doubt, or a periodic check |
+| `zoom-meeting` | Efrat asks to open or send a Zoom: always record automatically |
 
 ## How publishing works
 
