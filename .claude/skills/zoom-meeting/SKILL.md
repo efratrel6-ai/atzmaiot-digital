@@ -25,8 +25,9 @@ Do not ask her questions before opening a live meeting.
 
 Format: a short message, in this order, nothing else: topic, guest link (with number and passcode), her host link (with the warning), and the line about recording and transcript. Easy to copy.
 
-## Check that it really records (do not skip)
-When she says they have started (or any time she says "we are live"), wait about two minutes, then check with `search_meetings` that the meeting shows `has_recording: true`, or with `in_meeting_control` if available. If it is not recording, tell her at once in one line and start it (`recording.start`, cloud) if you can; if you cannot, tell her exactly what to press. Say "ההקלטה רצה" only after you saw it.
+## Check that it really records (do not skip, and never depend on her)
+Efrat does not open Claude in the middle of a meeting, so she cannot tell you "we started". Set the check yourself, right after creating the meeting, with `send_later`: instant meeting = about 5 minutes after you send her the link; scheduled meeting = 5 minutes after `start_time`. Write the message so it reminds you of the meeting number and what to do.
+When it fires: check with `search_meetings` that the meeting shows `has_recording: true` (or `in_meeting_control` if available). If the meeting is live and not recording, start it (`recording.start`, cloud). If nobody has joined yet, schedule one more check 10 minutes later (at most 3 times). Send her a push notification (PushNotification, one line in Hebrew) only if something is wrong or you had to start the recording. Say "ההקלטה רצה" only after you saw it.
 
 ## Zooms she opens herself
 Only Zooms created through Claude are recorded automatically. A Zoom that Efrat opens herself is not recorded by default, and Claude does not start recording on it by itself. Start a recording on her own Zoom only if she asks for it in that moment (`in_meeting_control`, `recording.start`, cloud). Do not suggest changing her Zoom account settings.
