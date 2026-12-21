@@ -12,18 +12,20 @@ Ask these one at a time (short, warm, with the easy default first). Save the ans
 
 1. **שם ותחום:** איך קוראים לך, ומה את עושה? (שם העסק, תחום, למי את מלווה)
 2. **המותג:** יש לך לוגו, צבעים ופונט? אם כן, שלחי אותם. אם לא, אשתמש בעיצוב נקי וניטרלי.
-3. **המייל של הלקוחה:** איך אשיג אותו?
-   - מהיומן שלך (Google Calendar, כשהלקוחה קבעה דרכו). *Efrat uses this, never ask her.*
-   - מיומן אחר (Outlook ועוד).
-   - שאל אותי בכל פעם.
+3. **איך את קובעת פגישות, ואיך אשיג את מייל הלקוחה:**
+   - ביומן גוגל, בלוח זמנים לפגישות (Appointment schedule): המייל נמצא באירוע. *Efrat uses this, never ask her.*
+   - לא תמיד יש מייל ביומן: "אני מבקשת מהלקוחה את המייל ושולחת אותו אליך (לצ'אט) לפני כל פגישה."
+   - (No "other calendar" option.)
 4. **איפה את נפגשת ומקליטה:** ברירת המחדל לפי הסדר הזה, בדקי מה יש לך:
    - **זום בתשלום** (הקלטה בענן): הכול אוטומטי. מומלץ.
    - **גוגל מיט עם Google Workspace בתשלום** (לא ג'ימייל רגיל): ההקלטה והתמלול נשמרים בדרייב שלך, ואני קורא אותם משם.
    - **אין אף אחד מהם:** הקלטת שמע בטלפון או במחשב, ואת שולחת לי את הקובץ אחרי הפגישה. (אין לי דרך לבדוק שהיא רצה, ולכן לבדוק לפני הפגישה.)
    Save the choice. If she is not sure, check whether her Zoom plan has cloud recording, or whether her Google account is a Workspace one.
-5. **מייל:** מאיזה Gmail לשלוח ללקוחות?
-6. **מה נשלח אחרי האישור:** קישור לדף הסיכום ובנוסף קובץ PDF מעוצב כגיבוי (ברירת מחדל), או רק אחד מהם.
-7. **כמה פגישות יש בליווי:** למשל חמש, כדי להציג כרטיסיית פגישות.
+5. **מאיזו כתובת מייל לשלוח ללקוחות?**
+6. **פגישות יחידות או סדרות?** If series, offer to build a continuous meetings card (tabs, one per meeting). Ask how many meetings are in a series.
+7. **קבצים:** if she has a logo, font or images, she attaches them right in the chat with her answers.
+
+After the answers are saved, the client always gets **both** the page link and a PDF (no choice).
 
 ## 1. Before the meeting
 1. Get the client's name, email, date, time and length (calendar first, then ask only for what is missing). Time zone of the user. Check the time now.
