@@ -35,5 +35,8 @@ Only Zooms created through Claude are recorded automatically. A Zoom that Efrat 
 ## After the meeting
 Find the meeting with `search` (topic or date), then `get_meeting_assets` with its UUID. The transcript is in `meeting_transcript.transcript_items`, or, when that is empty, in `recording.transcripts[0].timeline`. Read all of it. A neat transcript is part of what she gets: send her the readable text of the whole meeting (timestamps, no noise) next to the summary. If the Zoom transcript has no speaker names or is poor, say so. Write a summary and tasks per person from what was said only. Never invent. If nothing was recorded, say so plainly and ask her to tell you what was agreed.
 
+## Automatic summary (she should never have to ask)
+When a meeting that was opened through this skill ends (the scheduled check sees it ended, or she says it finished), do the whole "After the meeting" step on your own: wait for the transcript, then send her the neat transcript, a summary and tasks, and update the client's page if there is one. Do not wait for "תסכם". If no Zoom meeting took place (nobody joined, or it was done by phone or in person), ask her one short question: "מה קרה? נפגשת עם <name>?" and build the summary from her answer.
+
 ## Never
 - Put links, passcodes, names or meeting content in this repo (it is public).
