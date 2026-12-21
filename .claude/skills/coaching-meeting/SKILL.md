@@ -58,6 +58,7 @@ Schedule a self-check (`send_later`) about 5 minutes after the start. At the che
 When the meeting ends, do all of this on your own:
 1. Read the **whole** transcript (`get_meeting_assets`, the transcript items or the recording transcript). Speaker names are usually present. The Zoom AI summary is often wrong (currencies, topics), so never copy it: use it only as a pointer.
 2. If no Zoom meeting took place (nobody joined, a phone call, in person): ask one short question, "מה קרה? נפגשת עם <client>?", and build from her answer.
+3. If the transcript does not look like a coaching session (for example a work meeting, planning an event, other people joining), do not build a page. Tell her in one line what it was and ask: "זו פגישת ליווי, או פגישת עבודה?". Build a client page only if she says coaching.
 3. Ask: **"זו פגישה אחת או סדרת פגישות?"**
    - **One meeting:** a new page.
    - **Series:** a new tab ("פגישה <n>") in the same client page, with the tab strip showing meetings 1..N.
