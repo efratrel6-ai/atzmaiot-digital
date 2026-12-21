@@ -1,6 +1,6 @@
 ---
 name: coaching-meeting
-description: Use when the user has a meeting with a client or mentee (פגישת ליווי, ייעוץ, מפגש עם לקוח/ה): set up a recorded Zoom, invite the client by email, check that it records, read the transcript, ask "single meeting or series?", build a designed summary page with tasks, and send it to the client only after the user approves.
+description: Use when the user has any meeting she wants recorded and summarized (a client or mentee, פגישת ליווי, ייעוץ, מפגש עם לקוח/ה, or a work meeting for herself only): set up a recorded Zoom, invite the client by email, check that it records, read the transcript, ask "single meeting or series?", build a designed summary page with tasks, and send it to the client only after the user approves.
 ---
 
 # פגישת ליווי, מהזימון ועד הסיכום
@@ -58,12 +58,14 @@ Schedule a self-check (`send_later`) about 5 minutes after the start. At the che
 When the meeting ends, do all of this on your own:
 1. Read the **whole** transcript (`get_meeting_assets`, the transcript items or the recording transcript). Speaker names are usually present. The Zoom AI summary is often wrong (currencies, topics), so never copy it: use it only as a pointer.
 2. If no Zoom meeting took place (nobody joined, a phone call, in person): ask one short question, "מה קרה? נפגשת עם <client>?", and build from her answer.
-3. If the transcript does not look like a coaching session (for example a work meeting, planning an event, other people joining), do not build a page. Tell her in one line what it was and ask: "זו פגישת ליווי, או פגישת עבודה?". Build a client page only if she says coaching.
-3. Ask: **"זו פגישה אחת או סדרת פגישות?"**
+3. Ask one short question: who is the summary for? "הסיכום בשבילך בלבד, או גם ללקוח/ה?" Not every meeting needs a client summary.
+   - **For her only (a work meeting, planning, anything not coaching):** a short private summary for her: what was decided, tasks, open items. No client page, no email to anyone. Offer a PDF if she wants one.
+   - **For a client/mentee:** continue below.
+4. Ask: **"זו פגישה אחת או סדרת פגישות?"**
    - **One meeting:** a new page.
    - **Series:** a new tab ("פגישה <n>") in the same client page, with the tab strip showing meetings 1..N.
-4. Build the summary page (see below). Only facts that were said. Never invent. Keep tasks few (about 6), the rest in a closed box "עוד דברים שהוזכרו".
-5. Send the page to **the user** first. **Stop and wait for her approval.** If she asks for changes, make them and show again.
+5. Build the summary page (see below). Only facts that were said. Never invent. Keep tasks few (about 6), the rest in a closed box "עוד דברים שהוזכרו".
+6. Send the page to **the user** first. **Stop and wait for her approval.** If she asks for changes, make them and show again.
 
 ## 4. The summary page
 Written to the client in second person, in the user's gender-correct Hebrew; the user's own parts in first person. Sections: header (kicker, "פגישה <n>, <date>", one-line lead) → what came up (strengths, short) → tasks with checkboxes ("המשימות שלך · עד <date>", "המשימות שלי") → the topic worked on → short summary of goals and recommendations → footer "מתוך הפגישה שלנו בזום, <date>". Leave out sensitive personal details (health, family) unless the user says to include them.
