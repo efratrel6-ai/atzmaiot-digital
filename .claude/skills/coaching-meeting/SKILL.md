@@ -1,0 +1,57 @@
+---
+name: coaching-meeting
+description: Use when the user has a meeting with a client or mentee (פגישת ליווי, ייעוץ, מפגש עם לקוחה): set up a recorded Zoom, invite the client by email, check that it records, read the transcript, ask "single meeting or series?", build a designed summary page with tasks, and send it to the client only after the user approves.
+---
+
+# פגישת ליווי, מהזימון ועד הסיכום
+
+Works for any coach or consultant. Talk in short, simple Hebrew; the user is usually on her phone and not technical. One question at a time. Never put client names, emails, links or meeting content in this repo (it is public).
+
+## 0. First time only: the setup questionnaire
+Ask these one at a time (short, warm, with the easy default first). Save the answers in the user's own notes or memory, never in this repo. Skip what is already known.
+
+1. **שם ותחום:** איך קוראים לך, ומה את עושה? (שם העסק, תחום, למי את מלווה)
+2. **המותג:** יש לך לוגו, צבעים ופונט? אם כן, שלחי אותם. אם לא, אשתמש בעיצוב נקי וניטרלי.
+3. **המייל של הלקוחה:** איך אשיג אותו?
+   - מהיומן שלך (Google Calendar, כשהלקוחה קבעה דרכו). *Efrat uses this, never ask her.*
+   - מיומן אחר (Outlook ועוד).
+   - שאל אותי בכל פעם.
+4. **זום:** יש לך חשבון זום שמאפשר הקלטה בענן? (אם לא, לבדוק לפני הפגישה הראשונה.)
+5. **מייל:** מאיזה Gmail לשלוח ללקוחות?
+6. **מה נשלח אחרי האישור:** קישור לדף הסיכום ובנוסף קובץ PDF מעוצב כגיבוי (ברירת מחדל), או רק אחד מהם.
+7. **כמה פגישות יש בליווי:** למשל חמש, כדי להציג כרטיסיית פגישות.
+
+## 1. Before the meeting
+1. Get the client's name, email, date, time and length (calendar first, then ask only for what is missing). Time zone of the user. Check the time now.
+2. Create the Zoom (`meeting_create`): topic "<user> ו<client> – פגישת ליווי <n>", `auto_recording=cloud`, `auto_start_meeting_summary=true`, `who_will_receive_summary=1`. Verify in the answer that `auto_recording` is `cloud`.
+3. **Invite the client by email** (from the user's Gmail): short and warm, the Zoom link, meeting number, passcode, date and time, and one clear line: "הפגישה תוקלט ותתומלל, כדי שאוכל להכין לך סיכום ומשימות". If a calendar event with another video link exists, say to ignore it and use the Zoom link.
+4. Tell the user: the guest link and number are ready, the recording and transcript start automatically, and say important things out loud (Claude cannot join the call).
+5. Never promise a host start link: it expires and cannot be fetched again. She opens the meeting from her own Zoom account.
+
+## 2. Make sure it really records (never depend on the user)
+Schedule a self-check (`send_later`) about 5 minutes after the start. At the check, use `get_meeting_assets`. If the meeting is live and not recording, start it (`in_meeting_control` `recording.start`) and tell her in one line. If nobody joined, check again every 10 minutes, up to 3 times, then tell her once. Say "ההקלטה רצה" only after seeing it (or after she sees the red recording sign).
+
+## 3. After the meeting (automatic, she never has to ask)
+When the meeting ends, do all of this on your own:
+1. Read the **whole** transcript (`get_meeting_assets`, the transcript items or the recording transcript). Speaker names are usually present. The Zoom AI summary is often wrong (currencies, topics), so never copy it: use it only as a pointer.
+2. If no Zoom meeting took place (nobody joined, a phone call, in person): ask one short question, "מה קרה? נפגשת עם <client>?", and build from her answer.
+3. Ask: **"זו פגישה אחת או סדרת פגישות?"**
+   - **One meeting:** a new page.
+   - **Series:** a new tab ("פגישה <n>") in the same client page, with the tab strip showing meetings 1..N.
+4. Build the summary page (see below). Only facts that were said. Never invent. Keep tasks few (about 6), the rest in a closed box "עוד דברים שהוזכרו".
+5. Send the page to **the user** first. **Stop and wait for her approval.** If she asks for changes, make them and show again.
+
+## 4. The summary page
+Written to the client in second person, in the user's gender-correct Hebrew; the user's own parts in first person. Sections: header (kicker, "פגישה <n>, <date>", one-line lead) → what came up (strengths, short) → tasks with checkboxes ("המשימות שלך · עד <date>", "המשימות שלי") → the topic worked on → short summary of goals and recommendations → footer "מתוך הפגישה שלנו בזום, <date>". Leave out sensitive personal details (health, family) unless the user says to include them.
+Design: RTL, mobile first, Heebo, rounded cards, tokens for light and dark. Use the user's brand (colors, logo, font) from the questionnaire, else a clean warm neutral palette. A signature font is turned into an image, never embedded as a font file (desktop-only license). Checkboxes use the shared-state capability (`checks/<id>`) with a local fallback and a status line. Read `artifact-design` and `artifact-capabilities` before writing.
+
+## 5. Send to the client, only after approval
+Only when the user clearly says to send. From her Gmail, short and warm:
+- greeting, one line about the meeting, the link to the page (she must set sharing to "anyone with the link" herself, Claude cannot), the tasks in the email text, and a PDF of the summary attached as a backup (a client who cannot open the page still gets everything).
+- Tell the user in one line what was sent and to whom. Never send before the approval, even if the page looks done.
+- If she shares the link, remind her once that anyone with the link can open it, so it should go only to that client. Checkbox ticks of a client without an account may stay only on her device (not verified).
+
+## Never
+- Start a meeting for her, send to a client without approval, or say it is recorded without seeing the recording.
+- Invent content, copy the Zoom AI summary as is, or add tasks nobody said.
+- Write client names, emails, links, passcodes or meeting content into this repo.
