@@ -1,6 +1,6 @@
 ---
 name: coaching-meeting
-description: Use when the user has a meeting with a client or mentee (פגישת ליווי, ייעוץ, מפגש עם לקוחה): set up a recorded Zoom, invite the client by email, check that it records, read the transcript, ask "single meeting or series?", build a designed summary page with tasks, and send it to the client only after the user approves.
+description: Use when the user has a meeting with a client or mentee (פגישת ליווי, ייעוץ, מפגש עם לקוח/ה): set up a recorded Zoom, invite the client by email, check that it records, read the transcript, ask "single meeting or series?", build a designed summary page with tasks, and send it to the client only after the user approves.
 ---
 
 # פגישת ליווי, מהזימון ועד הסיכום
@@ -12,9 +12,9 @@ Ask these one at a time (short, warm, with the easy default first). Save the ans
 
 1. **שם ותחום:** איך קוראים לך, ומה את עושה? (שם העסק, תחום, למי את מלווה)
 2. **המותג:** יש לך לוגו, צבעים ופונט? אם כן, שלחי אותם. אם לא, אשתמש בעיצוב נקי וניטרלי.
-3. **איך את קובעת פגישות, ואיך אשיג את מייל הלקוחה:**
+3. **איך את קובעת פגישות, ואיך אשיג את מייל הלקוח/ה:**
    - ביומן גוגל, בלוח זמנים לפגישות (Appointment schedule): המייל נמצא באירוע. *Efrat uses this, never ask her.*
-   - לא תמיד יש מייל ביומן: "אני מבקשת מהלקוחה את המייל ושולחת אותו אליך (לצ'אט) לפני כל פגישה."
+   - לא תמיד יש מייל ביומן: "אני מבקשת מהלקוח/ה את המייל ושולחת אותו אליך (לצ'אט) לפני כל פגישה."
    - (No "other calendar" option.)
 4. **איפה את נפגשת ומקליטה:** ברירת המחדל לפי הסדר הזה, בדקי מה יש לך:
    - **זום בתשלום** (הקלטה בענן): הכול אוטומטי. מומלץ.
