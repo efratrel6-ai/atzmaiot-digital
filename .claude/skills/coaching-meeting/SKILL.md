@@ -7,6 +7,13 @@ description: Use when the user has a meeting with a client or mentee (פגישת
 
 Works for any coach or consultant. Talk in short, simple Hebrew; the user is usually on her phone and not technical. One question at a time. Never put client names, emails, links or meeting content in this repo (it is public).
 
+## Step 00: connections (check before anything else)
+The skill needs three connections: **Google Calendar**, **Gmail**, and **Zoom** (or Google Drive/Docs if she records with Google Meet). A skill cannot connect them by itself, only she can approve a connection, but Claude does the checking and the guiding:
+1. Check which connections exist (`ListConnectors`).
+2. For each one that is missing, show her the connect card (`SuggestConnectors`) and say in one short line why it is needed ("כדי שאדע על הפגישות שלך ביומן", "כדי לשלוח מייל ללקוח/ה", "כדי ליצור זום מוקלט"). She taps "connect" and approves.
+3. If a connection is not available for her account, say so plainly and use the fallback: Calendar missing → ask her for the date, time and the client's email each time; Gmail missing → write the email for her to send herself; Zoom missing → see the Google Meet and audio variants.
+4. Check again after she connects, then continue. Do this once, then only when a tool call fails.
+
 ## 0. First time only: the setup questionnaire
 Ask these one at a time (short, warm, with the easy default first). Save the answers in the user's own notes or memory, never in this repo. Skip what is already known.
 
