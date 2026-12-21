@@ -16,19 +16,33 @@ Ask these one at a time (short, warm, with the easy default first). Save the ans
    - מהיומן שלך (Google Calendar, כשהלקוחה קבעה דרכו). *Efrat uses this, never ask her.*
    - מיומן אחר (Outlook ועוד).
    - שאל אותי בכל פעם.
-4. **זום:** יש לך חשבון זום שמאפשר הקלטה בענן? (אם לא, לבדוק לפני הפגישה הראשונה.)
+4. **איפה את נפגשת ומקליטה:** ברירת המחדל לפי הסדר הזה, בדקי מה יש לך:
+   - **זום בתשלום** (הקלטה בענן): הכול אוטומטי. מומלץ.
+   - **גוגל מיט עם Google Workspace בתשלום** (לא ג'ימייל רגיל): ההקלטה והתמלול נשמרים בדרייב שלך, ואני קורא אותם משם.
+   - **אין אף אחד מהם:** הקלטת שמע בטלפון או במחשב, ואת שולחת לי את הקובץ אחרי הפגישה. (אין לי דרך לבדוק שהיא רצה, ולכן לבדוק לפני הפגישה.)
+   Save the choice. If she is not sure, check whether her Zoom plan has cloud recording, or whether her Google account is a Workspace one.
 5. **מייל:** מאיזה Gmail לשלוח ללקוחות?
 6. **מה נשלח אחרי האישור:** קישור לדף הסיכום ובנוסף קובץ PDF מעוצב כגיבוי (ברירת מחדל), או רק אחד מהם.
 7. **כמה פגישות יש בליווי:** למשל חמש, כדי להציג כרטיסיית פגישות.
 
 ## 1. Before the meeting
 1. Get the client's name, email, date, time and length (calendar first, then ask only for what is missing). Time zone of the user. Check the time now.
-2. Create the Zoom (`meeting_create`): topic "<user> ו<client> – פגישת ליווי <n>", `auto_recording=cloud`, `auto_start_meeting_summary=true`, `who_will_receive_summary=1`. Verify in the answer that `auto_recording` is `cloud`.
+2. (Zoom) Create the Zoom (`meeting_create`): topic "<user> ו<client> – פגישת ליווי <n>", `auto_recording=cloud`, `auto_start_meeting_summary=true`, `who_will_receive_summary=1`. Verify in the answer that `auto_recording` is `cloud`.
 3. **Invite the client by email** (from the user's Gmail): short and warm, the Zoom link, meeting number, passcode, date and time, and one clear line: "הפגישה תוקלט ותתומלל, כדי שאוכל להכין לך סיכום ומשימות". If a calendar event with another video link exists, say to ignore it and use the Zoom link.
 4. Tell the user: the guest link and number are ready, the recording and transcript start automatically, and say important things out loud (Claude cannot join the call).
 5. Never promise a host start link: it expires and cannot be fetched again. She opens the meeting from her own Zoom account.
 
-## 2. Make sure it really records (never depend on the user)
+
+## Variant: Google Meet (Workspace) instead of Zoom
+Use when her saved choice is Google Meet.
+- **Create:** Calendar event with a Meet link (`create_event` with a conference), the client invited by email, and the same warm line that the meeting is recorded and transcribed. Ask her to switch on recording and transcript for that meeting if her Workspace needs it, since Claude cannot press record in Meet.
+- **Check:** Claude cannot see a Meet recording live. After the meeting, look in her Drive (Meet Recordings folder; the transcript is a Google Doc) with the Drive/Docs tools. If nothing is there after ~15 minutes, tell her at once, plainly, and ask what she remembers (do not pretend it was recorded).
+- **After:** read the transcript doc in full, then continue with step 3 (single meeting or series, page, approval).
+
+## Variant: audio file only
+Use when she has neither. Before the first meeting, tell her to test the recorder for 10 seconds. After the meeting she sends the audio file; transcribe it (a local speech-to-text model if the environment has one), say that speaker names may be missing, then continue with step 3. Never promise she will be recorded.
+
+## 2. Make sure it really records (Zoom) (never depend on the user)
 Schedule a self-check (`send_later`) about 5 minutes after the start. At the check, use `get_meeting_assets`. If the meeting is live and not recording, start it (`in_meeting_control` `recording.start`) and tell her in one line. If nobody joined, check again every 10 minutes, up to 3 times, then tell her once. Say "ההקלטה רצה" only after seeing it (or after she sees the red recording sign).
 
 ## 3. After the meeting (automatic, she never has to ask)
